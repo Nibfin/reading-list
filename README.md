@@ -1,0 +1,13 @@
+# Reading List
+
+A small command-line reading list, with no dependencies. It is the example project of [Nibfin](https://nibfin.com/): its rules are kept in a Nibfin Proposal, and its features are delivered from GitHub Issues by Nibfin.
+
+```sh
+node src/cli.js add "The Mythical Man-Month"
+node src/cli.js list
+node src/cli.js help
+```
+
+The list is kept in `reading-list.json` in the current folder, or in the file named by `READING_LIST_FILE`.
+
+Run the tests with `npm test`. Node.js 22 or later is needed.

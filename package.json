@@ -1,0 +1,11 @@
+{
+  "name": "reading-list",
+  "version": "0.1.0",
+  "description": "A small command-line reading list: the example project for trying Nibfin.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": { "reading-list": "src/cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/cli.js", "test": "node --test" }
+}
