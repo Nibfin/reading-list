@@ -10,6 +10,7 @@ node src/cli.js done 1
 node src/cli.js list --unread
 node src/cli.js list --tag fiction
 node src/cli.js export > reading-list.md
+node src/cli.js stats
 node src/cli.js help
 ```
 
