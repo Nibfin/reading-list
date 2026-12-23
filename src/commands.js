@@ -1,5 +1,9 @@
+import { toMarkdown } from "./markdown.js";
 import { load, save } from "./store.js";
 import { hasTag, takeTags } from "./tags.js";
+
+/** What `list` and `export` print when there is nothing to show. */
+const nothing = "Nothing to read yet.";
 
 /** Each command: its usage, one line of help, and what it does; it returns the text to print. */
 export const commands = {
@@ -27,7 +31,7 @@ export const commands = {
       const shown = load(file).items.filter(
         (item) => !(unread && item.read) && tags.every((tag) => hasTag(item, tag)),
       );
-      if (shown.length === 0) return "Nothing to read yet.";
+      if (shown.length === 0) return nothing;
       return shown
         .map(({ number, title, read }) => `${read ? "✓ " : ""}${number}. ${title}`)
         .join("\n");
@@ -45,6 +49,14 @@ export const commands = {
       item.read = true;
       save(file, list);
       return `Marked as read: ${item.number}. ${item.title}`;
+    },
+  },
+  export: {
+    usage: "export",
+    help: "Print the whole list as Markdown, with a checkbox for each item",
+    run(file) {
+      const { items } = load(file);
+      return items.length === 0 ? nothing : toMarkdown(items);
     },
   },
   help: {
