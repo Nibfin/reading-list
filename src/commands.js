@@ -59,6 +59,15 @@ export const commands = {
       return items.length === 0 ? nothing : toMarkdown(items);
     },
   },
+  stats: {
+    usage: "stats",
+    help: "Show how many items there are, how many are read and how many are unread",
+    run(file) {
+      const { items } = load(file);
+      const read = items.filter((item) => item.read).length;
+      return [`Items: ${items.length}`, `Read: ${read}`, `Unread: ${items.length - read}`].join("\n");
+    },
+  },
   help: {
     usage: "help",
     help: "Show this help",
