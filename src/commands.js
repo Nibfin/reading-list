@@ -1,27 +1,32 @@
 import { load, save } from "./store.js";
+import { hasTag, takeTags } from "./tags.js";
 
 /** Each command: its usage, one line of help, and what it does; it returns the text to print. */
 export const commands = {
   add: {
-    usage: "add <title>",
-    help: "Add an item to the list",
+    usage: "add <title> [--tag <tag>]",
+    help: "Add an item to the list; --tag can be repeated",
     run(file, args) {
-      const title = args.join(" ").trim();
+      const { tags, rest } = takeTags(args);
+      const title = rest.join(" ").trim();
       if (title === "") throw new Error("add needs a title.");
       const list = load(file);
       const number = list.next;
-      list.items.push({ number, title });
+      list.items.push({ number, title, ...(tags.length > 0 && { tags }) });
       list.next = number + 1;
       save(file, list);
       return `Added ${number}. ${title}`;
     },
   },
   list: {
-    usage: "list [--unread]",
-    help: "Show the list, oldest first; --unread leaves out read items",
+    usage: "list [--unread] [--tag <tag>]",
+    help: "Show the list, oldest first; --unread leaves out read items, --tag shows one tag",
     run(file, args) {
-      const { items } = load(file);
-      const shown = args.includes("--unread") ? items.filter(({ read }) => !read) : items;
+      const { tags, rest } = takeTags(args);
+      const unread = rest.includes("--unread");
+      const shown = load(file).items.filter(
+        (item) => !(unread && item.read) && tags.every((tag) => hasTag(item, tag)),
+      );
       if (shown.length === 0) return "Nothing to read yet.";
       return shown
         .map(({ number, title, read }) => `${read ? "✓ " : ""}${number}. ${title}`)
