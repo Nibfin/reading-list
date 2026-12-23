@@ -17,12 +17,29 @@ export const commands = {
     },
   },
   list: {
-    usage: "list",
-    help: "Show the list, oldest first",
-    run(file) {
+    usage: "list [--unread]",
+    help: "Show the list, oldest first; --unread leaves out read items",
+    run(file, args) {
       const { items } = load(file);
-      if (items.length === 0) return "Nothing to read yet.";
-      return items.map(({ number, title }) => `${number}. ${title}`).join("\n");
+      const shown = args.includes("--unread") ? items.filter(({ read }) => !read) : items;
+      if (shown.length === 0) return "Nothing to read yet.";
+      return shown
+        .map(({ number, title, read }) => `${read ? "✓ " : ""}${number}. ${title}`)
+        .join("\n");
+    },
+  },
+  done: {
+    usage: "done <number>",
+    help: "Mark an item as read",
+    run(file, args) {
+      const wanted = args.join(" ").trim();
+      if (wanted === "") throw new Error("done needs a number.");
+      const list = load(file);
+      const item = list.items.find(({ number }) => String(number) === wanted);
+      if (!item) throw new Error(`There is no item ${wanted}.`);
+      item.read = true;
+      save(file, list);
+      return `Marked as read: ${item.number}. ${item.title}`;
     },
   },
   help: {

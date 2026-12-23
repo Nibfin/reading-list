@@ -5,6 +5,8 @@ A small command-line reading list, with no dependencies. It is the official exam
 ```sh
 node src/cli.js add "The Mythical Man-Month"
 node src/cli.js list
+node src/cli.js done 1
+node src/cli.js list --unread
 node src/cli.js help
 ```
 
