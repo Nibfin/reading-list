@@ -1,6 +1,6 @@
 # Reading List
 
-A small command-line reading list, with no dependencies. It is the example project of [Nibfin](https://nibfin.com/): its rules are kept in a Nibfin Proposal, and its features are delivered from GitHub Issues by Nibfin.
+A small command-line reading list, with no dependencies. It is the official example project of [Nibfin](https://nibfin.com/), which is developed in [taco3064/nibfin-core](https://github.com/taco3064/nibfin-core). Its rules are kept in a Nibfin Proposal, and its features are delivered from GitHub Issues by Nibfin.
 
 ```sh
 node src/cli.js add "The Mythical Man-Month"
